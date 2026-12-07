@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Festive Wishes Studio | Merry Christmas &amp; Happy New Year</title>
+        <link rel="stylesheet" href="style.css"/>
+        <!-- Confetti Animation Library -->
+        <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    </head>
+    <body class="theme-family">
+        <!-- Falling Snow Container -->
+        <div id="snow-container"></div>
+
+        <!-- Floating Music Control Button (Appears when card opens) -->
+        <button id="music-toggle" class="music-btn hidden" title="Toggle Holiday Music">
+            🔊 Music On
+        </button>
+
+        <main class="container">
+            <header class="header">
+                <span class="badge">✨ Season's Greetings &amp; Happy New Year ✨</span>
+                <h1>Festive Wishes Studio</h1>
+                <p>Create an interactive digital gift for partners, family, best friends, or coworkers.</p>
+            </header>
+
+            <!-- LIVE PREVIEW MODE SWITCHER -->
+            <div id="mode-switcher" class="mode-switcher">
+                <button type="button" id="edit-tab-btn" class="mode-btn active">✏ Edit Card</button>
+                <button type="button" id="live-preview-tab-btn" class="mode-btn">👁 Live Preview</button>
+            </div>
+
+            <!-- SCREEN 1: CARD CREATOR -->
+            <section id="creator-screen" class="glass-card">
+                <form id="card-form">
+                    <div class="form-group">
+                        <label id="rel-label">1. Who is this card for?</label>
+                        <div class="relationship-grid" role="group" aria-labelledby="rel-label">
+                            <button type="button" class="rel-btn active" data-theme="family">🎁 Family</button>
+                            <button type="button" class="rel-btn" data-theme="couple">❤ Romantic / Partner</button>
+                            <button type="button" class="rel-btn" data-theme="bestie">🥂 Best Friends</button>
+                            <button type="button" class="rel-btn" data-theme="colleague">💼 Colleagues</button>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="recipient">2. Recipient's Name</label>
+                            <input type="text" id="recipient" placeholder="e.g., Grace, Mom, Team" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="sender">3. Your Name</label>
+                            <input type="text" id="sender" placeholder="e.g., Shalom" required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="message">4. Merry Christmas &amp; Happy New Year Wish</label>
+                            <button type="button" id="inspire-btn" class="inspire-btn">🎆 Inspire Me</button>
+                        </div>
+                        <textarea id="message" rows="4" placeholder="Write a warm message, inside joke, or click 'Inspire Me'..." required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group">
+                            <label for="song-select">5. Background Holiday Song</label>
+                            <div class="song-row">
+                                <select id="song-select">
+                                    <option value="wish">🎄 We Wish You a Merry Christmas</option>
+                                    <option value="jingle">🔔 Jingle Bells</option>
+                                    <option value="silent">🕯 Silent Night</option>
+                                    <option value="deck">🎶 Deck the Halls</option>
+                                    <option value="auld">🥂 Auld Lang Syne (New Year)</option>
+                                    <option value="none">🔇 No Music</option>
+                                </select>
+                                <button type="button" id="preview-song-btn" class="preview-btn" title="Listen to a sample">
+                                    ▶ Preview
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="photo">6. Memory Photo Link <span>(Optional)</span></label>
+                            <input type="url" id="photo" placeholder="Paste an image link (https://...)" />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn">🎁 Wrap My Festive Card</button>
+                </form>
+            </section>
+
+            <!-- SCREEN 2: INTERACTIVE ENVELOPE & REVEAL -->
+            <section id="preview-screen" class="hidden">
+                <!-- Sealed Envelope -->
+                <div id="sealed-envelope" class="glass-card envelope-box">
+                    <p class="small-caps">Special Holiday Delivery For</p>
+                    <h2 id="display-recipient-sealed">Friend</h2>
+
+                    <button id="unwrap-btn" class="wax-seal">
+                        <span>🎁</span>
+                        <strong>TAP TO OPEN</strong>
+                    </button>
+
+                    <p class="sender-tag">Sent with warmth by <strong id="display-sender-sealed">Someone</strong></p>
+                </div>
+
+                <!-- Opened Greeting Card -->
+                <div id="opened-card" class="glass-card card-reveal hidden">
+                    <p class="festive-banner">🎄 Merry Christmas &amp; Happy New Year 🌃</p>
+                    <h2 id="display-recipient-open">Dear Friend,</h2>
+
+                    <div id="photo-wrapper" class="photo-box hidden">
+                        <img id="display-photo" alt="Festive Memory" />
+                    </div>
+
+                    <p id="display-message" class="wish-text"></p>
+
+                    <div class="signature">
+                        <span>Warmest Wishes,</span>
+                        <h3 id="display-sender-open">Sender</h3>
+                    </div>
+
+                    <button type="button" id="celebrate-btn" class="text-btn">✨ Celebrate Again</button>
+                </div>
+
+                <!-- Share Box -->
+                <div id="share-box" class="share-panel hidden">
+                    <p>Your card is ready! Share this secret unwrapping link:</p>
+                    <div class="share-actions">
+                        <button type="button" id="copy-btn" class="secondary-btn">📋 Copy Share Link</button>
+                        <button type="button" id="whatsapp-btn" class="whatsapp-btn">💬 Send on WhatsApp</button>
+                    </div>
+                </div>
+
+                <button type="button" id="reset-btn" class="outline-btn">🔁 Create Another Card</button>
+            </section>
+        </main>
+
+        <script defer src="script.js"></script>
+    </body>
+</html>
